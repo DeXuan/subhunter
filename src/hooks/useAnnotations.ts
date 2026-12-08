@@ -1,13 +1,14 @@
 /**
  * 标注集状态管理
  *
- * 数据保存在 localStorage（key: `subhunter_annotations_v1`），
+ * 主存储：PostgreSQL（同源 /toolapi）；localStorage 作为本地缓存与离线降级。
  * 读写都经过 `validateAnnotationSet`，避免脏数据进入回测。
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Annotation, AnnotationSet } from '../lib/calibration/annotate';
 import { validateAnnotationSet } from '../lib/calibration/annotate';
+import { fetchRemoteState, putAnnotations } from '../lib/api';
 
 const STORAGE_KEY = 'subhunter_annotations_v1';
 
@@ -70,7 +71,33 @@ export function useAnnotations(): UseAnnotationsResult {
     setRef.current = next;
     persistSet(next);
     setState(next);
+    void putAnnotations(next ? next.annotations : []);
   }, []);
+
+  // 启动时从服务端同步标注（服务端为空时保留本地缓存）
+  useEffect(() => {
+    let cancelled = false;
+    void fetchRemoteState().then((remote) => {
+      if (cancelled || !remote || remote.annotations.length === 0) return;
+      apply({
+        version: 1,
+        createdAt: new Date().toISOString(),
+        source: 'server',
+        annotations: remote.annotations.map((item) => ({
+          merchant: item.merchant,
+          predicted: item.predicted,
+          confidence: item.confidence,
+          actual: item.actual,
+          amounts: item.amounts,
+          lastDate: item.lastDate,
+          labeled: item.labeled,
+        })),
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [apply]);
 
   const update = useCallback(
     (updater: (previous: AnnotationSet | null) => AnnotationSet | null) => {

@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import type { ParsedBill, Subscription } from '../types';
 import { parseBillFile } from '../lib/csv/worker-client';
 import { analyzeTransactions } from '../lib/analysis';
+import { postBill } from '../lib/api';
 import { normalizeSubscription, toErrorMessage } from './subscriptionUtils';
 
 export type ImportStage =
@@ -85,6 +86,12 @@ export function useFileImport(): UseFileImportResult {
           : [],
       };
       setParsed(normalizedBill);
+      // 账单与交易明细留存到 PostgreSQL（失败不影响本地解析流程）
+      void postBill({
+        source: normalizedBill.source,
+        fileName: file.name,
+        transactions: normalizedBill.transactions,
+      });
       setStage('analyzing');
       await delay(120);
 

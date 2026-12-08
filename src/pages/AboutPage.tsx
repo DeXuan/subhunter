@@ -3,12 +3,12 @@ import styles from './AboutPage.module.css';
 
 const PRIVACY_POINTS = [
   {
-    title: '数据只在本机',
-    text: '账单解析、订阅分析与台账存储全部在浏览器内完成，账单文件不会被上传。',
+    title: '数据仅本站可见',
+    text: '账单在浏览器内解析，解析结果保存于本站 PostgreSQL，不向任何第三方发送。',
   },
   {
-    title: '零外部网络请求',
-    text: '应用没有后端接口、统计 SDK 或第三方字体，构建产物只加载自身静态资源。',
+    title: '仅同源请求',
+    text: '应用没有第三方统计 SDK 或外部字体，只调用本站同源数据接口。',
   },
   {
     title: '开源可审计',
@@ -43,7 +43,7 @@ export default function AboutPage() {
         </span>
         <div className={styles.heroText}>
           <h2>订阅猎人 SubHunter</h2>
-          <p>本地优先的个人订阅审计工具 · 30 秒找出你所有自动续费</p>
+          <p>本地优先的订阅支出审计工具</p>
           <div className={styles.metaRow}>
             <span className={styles.version}>v0.1.0</span>
             <span>更新于 2026-12-08</span>
@@ -102,7 +102,7 @@ export default function AboutPage() {
         </div>
         <p className={styles.techText}>
           订阅猎人基于 React 18、TypeScript 与 Vite 构建，是纯静态单页应用。CSV
-          解析与订阅识别均在本地完成，不依赖任何后端服务。若识别结果有误，可在台账中手动改名、标记取消或删除。
+          解析与订阅识别均在本地完成，结果保存于本站数据服务（PostgreSQL），不向第三方发送。若识别结果有误，可在台账中手动编辑、标记取消或删除。
         </p>
         <p className={styles.disclaimer}>本工具仅用于个人账单整理，不构成任何财务或投资建议。</p>
       </section>

@@ -7,6 +7,13 @@ import {
   loadSubscriptions,
   saveSubscriptions,
 } from '../lib/storage';
+import {
+  clearSubscriptionsRemote,
+  deleteSubscriptionRemote,
+  fetchRemoteState,
+  patchSubscription,
+  pushSubscriptions,
+} from '../lib/api';
 import { normalizeSubscription, toErrorMessage } from './subscriptionUtils';
 
 const DATA_EVENT = 'subhunter:data-change';
@@ -73,7 +80,18 @@ export function useSubscriptions(): UseSubscriptionsResult {
       if (!silent) setLoading(true);
       try {
         const data = await loadSubscriptions();
-        const list = extractList(data);
+        let list = extractList(data);
+        // 服务端为主存储；本地 IndexedDB 作为缓存与离线降级
+        const remote = await fetchRemoteState();
+        if (remote) {
+          if (remote.subscriptions.length > 0) {
+            list = remote.subscriptions.map((item) => normalizeSubscription(item));
+            await saveSubscriptions(list);
+          } else if (list.length > 0) {
+            // 首次接入：把本地历史数据迁移到 PostgreSQL
+            await pushSubscriptions(list);
+          }
+        }
         applyList(list);
         readyRef.current = true;
         setError(null);
@@ -120,6 +138,7 @@ export function useSubscriptions(): UseSubscriptionsResult {
       if (fresh.length === 0) return 0;
       const next = [...current, ...fresh];
       await saveSubscriptions(next);
+      void pushSubscriptions(fresh);
       applyList(next);
       notifyDataChanged();
       return fresh.length;
@@ -132,6 +151,7 @@ export function useSubscriptions(): UseSubscriptionsResult {
       const current = await getCurrentList();
       const next = current.map((sub) => (sub.id === id ? { ...sub, ...patch } : sub));
       await saveSubscriptions(next);
+      void patchSubscription(id, patch);
       applyList(next);
       notifyDataChanged();
     },
@@ -143,6 +163,7 @@ export function useSubscriptions(): UseSubscriptionsResult {
       const current = await getCurrentList();
       const next = current.filter((sub) => sub.id !== id);
       await saveSubscriptions(next);
+      void deleteSubscriptionRemote(id);
       applyList(next);
       notifyDataChanged();
     },
@@ -151,6 +172,7 @@ export function useSubscriptions(): UseSubscriptionsResult {
 
   const clearSubscriptions = useCallback(async (): Promise<void> => {
     await clearAll();
+    void clearSubscriptionsRemote();
     applyList([]);
     notifyDataChanged();
   }, [applyList]);
@@ -187,6 +209,7 @@ export function useSubscriptions(): UseSubscriptionsResult {
       }
       await (importData as unknown as (input: string) => Promise<unknown>)(text);
       const list = await reload();
+      void pushSubscriptions(list);
       notifyDataChanged();
       return list.length;
     },

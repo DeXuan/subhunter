@@ -1,13 +1,13 @@
 /**
  * 分类预算（信封预算）
  *
- * 数据保存在 localStorage（key: `subhunter_budgets_v1`），
- * 结构为 `{ version: 1, budgets: Record<string, number> }`（分类 → 月度预算元）。
- * 0 / 空值表示该分类不设预算；存储不可用时静默降级为仅内存。
+ * 主存储：PostgreSQL（同源 /toolapi）；localStorage 作为本地缓存与离线降级。
+ * 0 / 空值表示该分类不设预算。
  */
 
 import { useCallback, useEffect, useState } from 'react';
 import { roundMoney } from '../lib/utils/money';
+import { fetchRemoteState, putBudgets } from '../lib/api';
 
 /** localStorage key */
 export const BUDGET_STORAGE_KEY = 'subhunter_budgets_v1';
@@ -83,6 +83,19 @@ export function useBudgets(): UseBudgetsResult {
     persistBudgets(budgets);
   }, [budgets]);
 
+  // 启动时从服务端同步（服务端为空时保留本地缓存）
+  useEffect(() => {
+    let cancelled = false;
+    void fetchRemoteState().then((remote) => {
+      if (!cancelled && remote && Object.keys(remote.budgets).length > 0) {
+        setBudgets(remote.budgets);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const setBudget = useCallback((category: string, amount: number) => {
     const key = category.trim();
     if (!key) return;
@@ -93,6 +106,7 @@ export function useBudgets(): UseBudgetsResult {
       } else {
         delete next[key];
       }
+      void putBudgets(next);
       return next;
     });
   }, []);
@@ -104,6 +118,7 @@ export function useBudgets(): UseBudgetsResult {
       if (!(key in previous)) return previous;
       const next = { ...previous };
       delete next[key];
+      void putBudgets(next);
       return next;
     });
   }, []);

@@ -144,7 +144,7 @@ export default function SettingsPage() {
     setClearing(true);
     try {
       await clearSubscriptions();
-      showToast('已清空全部本地数据', 'success');
+      showToast('已清空全部数据', 'success');
       setConfirmClear(false);
     } catch (err) {
       showToast(err instanceof Error ? err.message : '清空失败', 'error');
@@ -158,7 +158,7 @@ export default function SettingsPage() {
       <header className="pageHeader">
         <div>
           <h1>设置</h1>
-          <p>管理外观与本地数据。所有更改只影响当前浏览器。</p>
+          <p>管理外观与数据。数据保存在本站数据库，本机保留缓存。</p>
         </div>
       </header>
 
@@ -290,7 +290,7 @@ export default function SettingsPage() {
           <div className={`${styles.dataRow} ${styles.dangerRow}`}>
             <div>
               <h3>清空全部数据</h3>
-              <p>删除本浏览器中保存的订阅台账，操作不可撤销。建议先导出备份。</p>
+              <p>删除本站数据库中保存的订阅台账及本机缓存，操作不可撤销。建议先导出备份。</p>
             </div>
             <button type="button" className="btn btnDanger" onClick={() => setConfirmClear(true)}>
               清空数据
@@ -304,9 +304,9 @@ export default function SettingsPage() {
           <h2 id="privacy-title">存储说明</h2>
         </div>
         <ul className={styles.notes}>
-          <li>订阅台账仅保存在当前浏览器的本地存储（IndexedDB）中。</li>
-          <li>应用不包含任何统计 SDK 或网络请求，账单不会被上传。</li>
-          <li>清除浏览器站点数据、切换浏览器或使用无痕模式，都会导致台账丢失。</li>
+          <li>订阅台账保存在本站 PostgreSQL（以匿名签名 Cookie 区分用户），本机 IndexedDB 仅作缓存。</li>
+          <li>账单在浏览器本地解析，解析结果提交本站同源 API，不向任何第三方发送。</li>
+          <li>清除浏览器站点数据不会删除云端台账；如需彻底删除，请使用上方「清空数据」。</li>
         </ul>
       </section>
 

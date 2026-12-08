@@ -25,10 +25,10 @@
 
 ## 隐私承诺
 
-- 无后端、无数据库、无账号、无分析 SDK。
-- 账单文件在 Web Worker 中解析，不离开本机内存。
-- 数据存储在浏览器 IndexedDB；CSP `connect-src 'none'` 阻断一切外部请求。
-- 可一键导出或彻底清空本地数据。
+- 无账号、无第三方分析 SDK；本站数据服务（PostgreSQL）保存订阅、账单与标注数据，以匿名签名 Cookie 区分用户。
+- 账单文件在浏览器 Web Worker 中解析，仅把解析结果提交本站同源 API，不向任何第三方发送。
+- CSP `connect-src 'self'` 仅允许同源请求；IndexedDB 保留本地缓存以支持离线使用。
+- 支持 JSON/CSV 导出与「清空本地 + 云端数据」。
 
 ## 截图
 
@@ -64,7 +64,8 @@ src/
 │   ├── calibration/     # 标注模型 + 回测引擎
 │   ├── stats.ts         # Dashboard 统计纯函数
 │   ├── categories.ts    # 分类与支付方式常量
-│   └── storage/         # IndexedDB / JSON / CSV 导入导出
+│   ├── api.ts           # 同源数据服务客户端（/toolapi）
+│   └── storage/         # IndexedDB 缓存 / JSON / CSV 导入导出
 └── types/
 ```
 
@@ -73,6 +74,15 @@ src/
 - **解析与展示分离**：CSV 适配器只产出统一 `Transaction`，分析层与 UI 不关心文件来自哪家银行。
 - **本地优先**：存储只用 IndexedDB/localStorage，随时可导出迁移。
 - **可验证**：算法不是黑箱，校准工作台让用户自己度量准确率。
+
+## 数据服务（PostgreSQL）
+
+订阅、账单明细、标注与预算通过同源 `/toolapi` 写入 PostgreSQL（服务端代码见 `tool-data-service/`）：
+
+- 匿名签名 Cookie（`tool_uid`）区分用户，无账号体系；
+- 主要表：`sub_subscriptions`、`sub_bills`、`sub_transactions`、`sub_annotations`、`sub_budgets`；
+- IndexedDB/localStorage 仅作为离线缓存，API 不可用时自动降级；
+- CSP 为 `connect-src 'self'`，仅允许同源请求。
 
 ## 测试与质量
 

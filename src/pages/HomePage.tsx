@@ -26,7 +26,7 @@ export default function HomePage() {
         <div className={styles.heroContent}>
           <span className={styles.eyebrow}>
             <span className={styles.eyebrowDot} aria-hidden="true" />
-            本地优先 · 零上传
+            本地解析 · 同源存储
           </span>
           <h1 className={styles.title}>订阅猎人</h1>
           <p className={styles.subtitle}>本地优先的订阅支出审计工具</p>
@@ -43,7 +43,7 @@ export default function HomePage() {
             </Link>
           </div>
           <ul className={styles.trust}>
-            <li>全程本地处理</li>
+            <li>浏览器内解析</li>
             <li>无需注册登录</li>
             <li>随时导出数据</li>
           </ul>
@@ -104,8 +104,8 @@ export default function HomePage() {
           </svg>
         </span>
         <div>
-          <h2>所有数据只在你的浏览器里，永不上传</h2>
-          <p>解析、分析、存储全部在本机完成；关闭页面后数据也只留在你的浏览器中。</p>
+          <h2>数据保存在你的匿名空间，仅本站可见</h2>
+          <p>解析与分析在本机完成，数据保存于本站 PostgreSQL，仅你本人可见。</p>
         </div>
         <Link to="/about" className={styles.privacyLink}>
           了解隐私细节
