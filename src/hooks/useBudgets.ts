@@ -87,8 +87,13 @@ export function useBudgets(): UseBudgetsResult {
   useEffect(() => {
     let cancelled = false;
     void fetchRemoteState().then((remote) => {
-      if (!cancelled && remote && Object.keys(remote.budgets).length > 0) {
+      if (cancelled || !remote) return;
+      if (Object.keys(remote.budgets).length > 0) {
         setBudgets(remote.budgets);
+      } else {
+        // 服务端为空时，把本地历史预算迁移到 PostgreSQL
+        const local = readBudgets();
+        if (Object.keys(local).length > 0) void putBudgets(local);
       }
     });
     return () => {

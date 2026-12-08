@@ -78,21 +78,27 @@ export function useAnnotations(): UseAnnotationsResult {
   useEffect(() => {
     let cancelled = false;
     void fetchRemoteState().then((remote) => {
-      if (cancelled || !remote || remote.annotations.length === 0) return;
-      apply({
-        version: 1,
-        createdAt: new Date().toISOString(),
-        source: 'server',
-        annotations: remote.annotations.map((item) => ({
-          merchant: item.merchant,
-          predicted: item.predicted,
-          confidence: item.confidence,
-          actual: item.actual,
-          amounts: item.amounts,
-          lastDate: item.lastDate,
-          labeled: item.labeled,
-        })),
-      });
+      if (cancelled || !remote) return;
+      if (remote.annotations.length > 0) {
+        apply({
+          version: 1,
+          createdAt: new Date().toISOString(),
+          source: 'server',
+          annotations: remote.annotations.map((item) => ({
+            merchant: item.merchant,
+            predicted: item.predicted,
+            confidence: item.confidence,
+            actual: item.actual,
+            amounts: item.amounts,
+            lastDate: item.lastDate,
+            labeled: item.labeled,
+          })),
+        });
+        return;
+      }
+      // 服务端为空时，把本地历史标注迁移到 PostgreSQL
+      const local = setRef.current;
+      if (local && local.annotations.length > 0) void putAnnotations(local.annotations);
     });
     return () => {
       cancelled = true;
