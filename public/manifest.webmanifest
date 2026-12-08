@@ -1,0 +1,18 @@
+{
+  "name": "订阅猎人 SubHunter",
+  "short_name": "订阅猎人",
+  "description": "导入账单 CSV，30 秒找出所有自动续费。数据永不离开你的浏览器。",
+  "start_url": "/web/subhunter/",
+  "scope": "/web/subhunter/",
+  "display": "standalone",
+  "background_color": "#0b0f18",
+  "theme_color": "#0b0f18",
+  "icons": [
+    {
+      "src": "/web/subhunter/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

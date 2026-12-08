@@ -1,0 +1,173 @@
+.desktop {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text3);
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 13px 14px;
+  border-top: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background 0.14s ease;
+}
+
+.table tbody tr:hover {
+  background: var(--accent-soft);
+}
+
+.rowCanceled td {
+  color: var(--text2);
+}
+
+.rowCanceled .annual {
+  color: var(--text2);
+}
+
+.nameCell {
+  min-width: 170px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.merchant {
+  display: block;
+  margin-top: 2px;
+  color: var(--text3);
+  font-size: 11px;
+}
+
+.canceledBadge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.nameInput {
+  width: 100%;
+  min-width: 130px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--accent);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.annual {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.dateCell {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.soon {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--warning-soft);
+  border: 1px solid rgba(247, 184, 75, 0.34);
+  color: var(--warning);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.rowActions {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+
+.miniButton {
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  color: var(--text2);
+  font-size: 12px;
+  transition:
+    color 0.14s ease,
+    background 0.14s ease;
+}
+
+.miniButton:hover {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.saveButton {
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.saveButton:hover {
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+.deleteButton {
+  color: var(--danger);
+}
+
+.deleteButton:hover {
+  color: #fff;
+  background: var(--danger);
+}
+
+.mobile {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .desktop {
+    display: none;
+  }
+
+  .mobile {
+    display: grid;
+    gap: 12px;
+  }
+}
