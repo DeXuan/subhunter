@@ -1,7 +1,7 @@
 .errorBanner {
   padding: 12px 16px;
   border-radius: var(--radius);
-  border: 1px solid rgba(255, 107, 107, 0.35);
+  border: 1px solid var(--danger);
   background: var(--danger-soft);
   color: var(--danger);
   font-size: 13px;
@@ -30,15 +30,11 @@
   border: 1px solid var(--border);
   background: var(--card);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  overflow: hidden;
 }
 
 .accentCard {
-  border-color: rgba(79, 140, 255, 0.32);
-  background:
-    radial-gradient(320px 160px at 90% 0%, rgba(79, 140, 255, 0.24), transparent 70%), var(--card);
+  border-color: var(--border-strong);
+  background: var(--card);
 }
 
 .kpiLabel {
@@ -51,7 +47,7 @@
   margin-top: 6px;
   font-size: clamp(22px, 2.6vw, 28px);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
 }
 
 .accentCard .kpiValue {
@@ -84,8 +80,6 @@
   border: 1px solid var(--border);
   background: var(--card);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .panelHead {
@@ -97,7 +91,7 @@
 }
 
 .panelHead h2 {
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .panelHead p {
@@ -144,7 +138,7 @@
 
 .track {
   height: 8px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--bg-soft);
   overflow: hidden;
 }
@@ -154,7 +148,7 @@
   height: 100%;
   min-width: 2px;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent), #7e57ff);
+  background: var(--accent);
 }
 
 .budgetBlock {
@@ -182,8 +176,8 @@
 }
 
 .overBadge {
-  padding: 1px 7px;
-  border-radius: 999px;
+  padding: 1px 6px;
+  border-radius: 4px;
   background: var(--danger-soft);
   color: var(--danger);
   font-size: 10px;
@@ -192,7 +186,7 @@
 
 .budgetTrack {
   height: 5px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--bg-soft);
   overflow: hidden;
 }
@@ -237,7 +231,7 @@
   height: 22px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 4px;
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 11px;
@@ -305,10 +299,10 @@
 }
 
 .timelineDays {
-  padding: 1px 8px;
-  border-radius: 999px;
+  padding: 1px 7px;
+  border-radius: 4px;
   background: var(--warning-soft);
-  border: 1px solid rgba(247, 184, 75, 0.34);
+  border: 1px solid var(--warning);
   color: var(--warning);
   font-size: 10px;
   font-weight: 600;

@@ -1,21 +1,20 @@
 .uploadPanel {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 20px;
+  gap: 18px;
   align-items: stretch;
 }
 
 .tips {
-  padding: 24px;
+  padding: 20px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background: var(--card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-sm);
 }
 
 .tips h2 {
-  font-size: 16px;
+  font-size: 18px;
   margin-bottom: 12px;
 }
 
@@ -48,19 +47,17 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 44px 24px;
+  padding: 40px 22px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background: var(--card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--shadow-sm);
 }
 
 .bigSpinner {
-  width: 42px;
-  height: 42px;
-  margin-bottom: 18px;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 16px;
   border-radius: 50%;
   border: 3px solid var(--border);
   border-top-color: var(--accent);
@@ -69,7 +66,7 @@
 
 .progressCard h2,
 .errorCard h2 {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .fileName {
@@ -85,16 +82,16 @@
   flex-direction: column;
   gap: 4px;
   width: min(440px, 100%);
-  margin-top: 24px;
+  margin-top: 22px;
   text-align: left;
 }
 
 .stageList li {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 6px;
   color: var(--text3);
 }
 
@@ -109,8 +106,8 @@
 
 .stageDot {
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -122,8 +119,7 @@
 li[data-state='active'] .stageDot {
   border-color: var(--accent);
   background: var(--accent);
-  color: #fff;
-  animation: pulseSoft 1.2s ease infinite;
+  color: var(--accent-contrast);
 }
 
 li[data-state='done'] .stageDot {
@@ -149,20 +145,20 @@ li[data-state='done'] .stageDot {
 }
 
 .errorIcon {
-  width: 52px;
-  height: 52px;
-  margin-bottom: 16px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  font-size: 26px;
-  font-weight: 800;
+  border-radius: 6px;
+  font-size: 24px;
+  font-weight: 700;
   color: var(--danger);
   background: var(--danger-soft);
 }
 
 .errorCard p {
-  margin: 8px 0 22px;
+  margin: 8px 0 20px;
   max-width: 460px;
   color: var(--text2);
   font-size: 14px;
@@ -175,12 +171,11 @@ li[data-state='done'] .stageDot {
 }
 
 .summaryItem {
-  padding: 16px 18px;
+  padding: 14px 16px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--card);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-sm);
 }
 
 .summaryItem > span {
@@ -191,9 +186,9 @@ li[data-state='done'] .stageDot {
 .summaryItem strong {
   display: block;
   margin-top: 4px;
-  font-size: 24px;
+  font-size: 22px;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 .summaryItem small {
@@ -211,9 +206,9 @@ li[data-state='done'] .stageDot {
 }
 
 .warnings {
-  padding: 14px 18px;
+  padding: 12px 16px;
   border-radius: var(--radius);
-  border: 1px solid var(--warning-soft);
+  border: 1px solid var(--warning);
   background: var(--warning-soft);
   font-size: 13px;
 }
@@ -251,13 +246,13 @@ li[data-state='done'] .stageDot {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .count {
-  min-width: 24px;
-  padding: 1px 8px;
-  border-radius: 999px;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 4px;
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 12px;
@@ -284,8 +279,7 @@ li[data-state='done'] .stageDot {
   border-radius: var(--radius-lg);
   background: var(--card);
   overflow: hidden;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-sm);
 }
 
 .resultRow {
@@ -293,7 +287,7 @@ li[data-state='done'] .stageDot {
   grid-template-columns: auto minmax(130px, 1fr) auto auto auto;
   align-items: center;
   gap: 14px;
-  padding: 13px 16px;
+  padding: 12px 16px;
   cursor: pointer;
   transition: background 0.14s ease;
 }
@@ -303,12 +297,12 @@ li[data-state='done'] .stageDot {
 }
 
 .resultRow:hover {
-  background: var(--accent-soft);
+  background: var(--card-hover);
 }
 
 .checkbox {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   accent-color: var(--accent);
   cursor: pointer;
 }
@@ -348,7 +342,7 @@ li[data-state='done'] .stageDot {
 }
 
 .emptyLine {
-  padding: 18px;
+  padding: 16px;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
   color: var(--text3);
@@ -364,7 +358,7 @@ li[data-state='done'] .stageDot {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 18px;
+  padding: 12px 16px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-strong);
   background: var(--card-solid);
@@ -383,7 +377,7 @@ li[data-state='done'] .stageDot {
 
 .actionButtons {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 @media (max-width: 900px) {

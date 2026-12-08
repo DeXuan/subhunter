@@ -29,10 +29,10 @@ export default function HomePage() {
             本地优先 · 零上传
           </span>
           <h1 className={styles.title}>订阅猎人</h1>
-          <p className={styles.subtitle}>30 秒找出你所有自动续费</p>
+          <p className={styles.subtitle}>本地优先的订阅支出审计工具</p>
           <p className={styles.lead}>
-            导入支付宝 / 微信 / 银行账单 CSV（8 种格式），自动识别周期性扣款，年化成本与续费日历一目了然。
-            不用手动记账，不用注册账号。
+            导入支付宝、微信或银行账单 CSV（8 种格式），自动识别周期性扣款；
+            年化成本、续费日历与分类预算集中管理，无需注册账号。
           </p>
           <div className={styles.cta}>
             <Link to="/import" className="btn btnPrimary">

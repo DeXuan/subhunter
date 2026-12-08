@@ -1,7 +1,7 @@
 .errorBanner {
-  padding: 12px 16px;
+  padding: 10px 14px;
   border-radius: var(--radius);
-  border: 1px solid rgba(255, 107, 107, 0.35);
+  border: 1px solid var(--danger);
   background: var(--danger-soft);
   color: var(--danger);
   font-size: 13px;
@@ -11,12 +11,10 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 22px 24px;
+  padding: 20px 22px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background: var(--card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--shadow-sm);
 }
 
@@ -52,14 +50,13 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 14px;
-  border-radius: var(--radius);
+  padding: 12px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--bg-soft);
   transition:
     border-color 0.16s ease,
-    background 0.16s ease,
-    box-shadow 0.16s ease;
+    background 0.16s ease;
 }
 
 .themeOption:hover .themeCard {
@@ -69,7 +66,6 @@
 .themeOption input:checked + .themeCard {
   border-color: var(--accent);
   background: var(--accent-soft);
-  box-shadow: 0 0 0 2px rgba(79, 140, 255, 0.18);
 }
 
 .themeOption input:focus-visible + .themeCard {
@@ -78,21 +74,21 @@
 }
 
 .themePreview {
-  height: 52px;
+  height: 48px;
   margin-bottom: 8px;
-  border-radius: 8px;
+  border-radius: 4px;
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 9px;
+  padding: 8px;
   overflow: hidden;
 }
 
 .themePreview span {
   display: block;
-  height: 7px;
-  border-radius: 3px;
+  height: 6px;
+  border-radius: 2px;
 }
 
 .themePreview span:first-child {
@@ -105,33 +101,50 @@
 }
 
 .themePreview[data-preview='dark'] {
-  background: #0d1424;
+  background: #18222d;
 }
 
 .themePreview[data-preview='dark'] span {
-  background: #4f8cff;
+  background: #8fb3d1;
 }
 
 .themePreview[data-preview='light'] {
-  background: #eef3fb;
+  background: #f3f5f8;
 }
 
 .themePreview[data-preview='light'] span {
-  background: #2b62d9;
+  background: #1f4e79;
 }
 
+/* 双色块表达「跟随系统」：左半深色、右半浅色的纯色分区（无渐变） */
 .themePreview[data-preview='auto'] {
-  background: linear-gradient(90deg, #0d1424 0 50%, #eef3fb 50% 100%);
+  position: relative;
+  background: #f3f5f8;
+}
+
+.themePreview[data-preview='auto']::before {
+  content: '';
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: #18222d;
+}
+
+.themePreview span {
+  position: relative;
+  z-index: 1;
 }
 
 .themePreview[data-preview='auto'] span {
-  width: 62%;
-  background: #4f8cff;
+  width: 40%;
+  background: #1f4e79;
+  opacity: 1;
 }
 
 .themePreview[data-preview='auto'] span:last-child {
-  width: 86%;
-  background: #2b62d9;
+  width: 40%;
+  margin-left: auto;
+  background: #8fb3d1;
+  opacity: 1;
 }
 
 .themeCard strong {
@@ -166,7 +179,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 10px 16px;
-  background: var(--bg-soft);
+  background: var(--card);
 }
 
 .budgetRow + .budgetRow {
@@ -182,9 +195,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 34px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--card);
   transition:
@@ -213,6 +226,7 @@
 
 .budgetInputWrap input:focus {
   outline: none;
+  box-shadow: none;
 }
 
 .budgetInputWrap input::placeholder {
@@ -225,8 +239,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 16px 18px;
-  background: var(--bg-soft);
+  padding: 14px 18px;
+  background: var(--card);
 }
 
 .dataRow + .dataRow {
@@ -248,7 +262,7 @@
 }
 
 .dangerRow {
-  background: linear-gradient(90deg, var(--danger-soft), transparent 60%), var(--bg-soft);
+  background: var(--bg-soft);
 }
 
 .notes {
