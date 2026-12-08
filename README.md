@@ -77,7 +77,7 @@ src/
 
 ## 数据服务（PostgreSQL）
 
-订阅、账单明细、标注与预算通过同源 `/toolapi` 写入 PostgreSQL（服务端代码见 `tool-data-service/`）：
+订阅、账单明细、标注与预算通过同源 `/toolapi` 写入 PostgreSQL（服务端代码：[tool-data-service](https://github.com/DeXuan/tool-data-service)）：
 
 - 匿名签名 Cookie（`tool_uid`）区分用户，无账号体系；
 - 主要表：`sub_subscriptions`、`sub_bills`、`sub_transactions`、`sub_annotations`、`sub_budgets`；
